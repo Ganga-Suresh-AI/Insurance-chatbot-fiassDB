@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surely — Insurance AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark"><i class="fa-solid fa-shield-halved"></i></div>
+                <span>Surely<span class="brand-dot">.</span></span>
+            </div>
+
+            <button class="new-chat" id="newChat">
+                <span><i class="fa-solid fa-plus"></i> New conversation</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <nav class="nav-section">
+                <p class="nav-label">Workspace</p>
+                <button class="nav-item active" data-view="chat">
+                    <i class="fa-regular fa-comments"></i>
+                    <span>AI Assistant</span>
+                    <span class="live-dot"></span>
+                </button>
+                <button class="nav-item" data-view="policies">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <span>Policy Library</span>
+                </button>
+                <button class="nav-item" data-view="claims">
+                    <i class="fa-solid fa-file-shield"></i>
+                    <span>Claims</span>
+                </button>
+            </nav>
+
+            <div class="recent-section">
+                <p class="nav-label">Recent conversations</p>
+                <button class="recent-item"><span>Coverage overview</span><small>Today</small></button>
+                <button class="recent-item"><span>Claim eligibility</span><small>Yesterday</small></button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="profile-avatar">AM</div>
+                <div class="profile-copy">
+                    <strong>Alex Morgan</strong>
+                    <span>Premium member</span>
+                </div>
+                <button class="icon-button"><i class="fa-solid fa-ellipsis"></i></button>
+            </div>
+        </aside>
+
+        <section class="chat-workspace">
+            <header class="topbar">
+                <button class="mobile-menu icon-button" id="menuButton"><i class="fa-solid fa-bars"></i></button>
+                <div class="assistant-title">
+                    <div class="assistant-avatar"><i class="fa-solid fa-shield-heart"></i></div>
+                    <div>
+                        <strong>Insurance Assistant</strong>
+                        <span><i class="fa-solid fa-circle"></i> Online & ready</span>
+                    </div>
+                </div>
+                <div class="top-actions">
+                    <button class="icon-button" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <button class="icon-button" title="More options"><i class="fa-solid fa-ellipsis"></i></button>
+                </div>
+            </header>
+
+            <div class="conversation" id="conversation">
+                <section class="welcome-panel" id="welcomePanel">
+                    <div class="welcome-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="welcome-copy">
+                        <span class="eyebrow">PERSONAL INSURANCE GUIDE</span>
+                        <h1>How can I help protect<br>what matters today?</h1>
+                        <p>Ask about policy coverage, claims, exclusions, or your insurance documents.</p>
+                    </div>
+
+                    <div class="quick-grid">
+                        <button class="quick-card" data-question="What coverage is included in my policy?">
+                            <span class="quick-icon blue"><i class="fa-solid fa-file-shield"></i></span>
+                            <span><strong>Review coverage</strong><small>Understand what is included</small></span>
+                            <i class="fa-solid fa-arrow-right card-arrow"></i>
+                        </button>
+                        <button class="quick-card" data-question="How do I file an insurance claim?">
+                            <span class="quick-icon cyan"><i class="fa-solid fa-folder-open"></i></span>
+                            <span><strong>Start a claim</strong><small>View the steps and requirements</small></span>
+                            <i class="fa-solid fa-arrow-right card-arrow"></i>
+                        </button>
+                        <button class="quick-card" data-question="What exclusions apply to this policy?">
+                            <span class="quick-icon violet"><i class="fa-solid fa-circle-exclamation"></i></span>
+                            <span><strong>Check exclusions</strong><small>Find limits and exceptions</small></span>
+                            <i class="fa-solid fa-arrow-right card-arrow"></i>
+                        </button>
+                        <button class="quick-card" data-question="When is this policy effective and when does it expire?">
+                            <span class="quick-icon amber"><i class="fa-solid fa-calendar-check"></i></span>
+                            <span><strong>Policy dates</strong><small>Check effective and renewal dates</small></span>
+                            <i class="fa-solid fa-arrow-right card-arrow"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <div class="messages" id="messages"></div>
+            </div>
+
+            <footer class="composer-wrap">
+                <div class="composer">
+                    <button class="attach-button" title="Attach document"><i class="fa-solid fa-paperclip"></i></button>
+                    <textarea id="messageInput" rows="1" placeholder="Ask about your insurance policy..."></textarea>
+                    <button class="send-button" id="sendButton" title="Send message"><i class="fa-solid fa-arrow-up"></i></button>
+                </div>
+                <p class="disclaimer"><i class="fa-solid fa-lock"></i> AI answers are based on your policy documents. <span>Verify important details with your insurer.</span></p>
+            </footer>
+        </section>
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
